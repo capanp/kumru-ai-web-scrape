@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kumru.AI Bot</title>
+  <style>
+    body { width: 250px; padding: 10px; font-family: Arial; }
+    .status { color: green; font-weight: bold; }
+    .queue { background: #f0f0f0; padding: 5px; margin: 5px 0; }
+    button { width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; }
+  </style>
+</head>
+<body>
+  <h3>🌐 Kumru.AI Bot</h3>
+  <div id="status" class="status">Aktif!</div>
+  <div id="queue" class="queue">Kuyruk: 0</div>
+  <button id="test">🧪 Test Sipariş</button>
+  
+  <script>
+    // Popup açıldığında durumu göster
+    chrome.runtime.sendMessage({action: 'getStatus'}, (response) => {
+      document.getElementById('queue').textContent = `Kuyruk: ${response?.queueLength || 0}`;
+    });
+    
+    // Test butonu
+    document.getElementById('test').onclick = () => {
+      chrome.runtime.sendMessage({
+        action: 'processOrder',
+        text: 'Yarımdöner sipariş #123 - Acil!'
+      }, (response) => {
+        alert(`✅ Eklendi! Kuyruk: ${response.queueLength}`);
+      });
+    };
+  </script>
+</body>
+</html>
